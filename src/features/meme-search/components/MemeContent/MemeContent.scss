@@ -1,0 +1,148 @@
+@use "../../../../shared/styles" as *;
+
+.meme-content {
+  &__image-wrapper {
+    width: 100%;
+    background: $bg-light;
+    border-radius: $radius-xl $radius-xl 0 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    max-height: 500px;
+
+    @include mobile {
+      max-height: 350px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    display: block;
+
+    @include mobile {
+      max-height: 350px;
+    }
+  }
+
+  &__info {
+    padding: $spacing-xl;
+
+    @include mobile {
+      padding: $spacing-lg;
+    }
+  }
+
+  &__title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin: 0 0 $spacing-lg 0;
+    line-height: 1.3;
+
+    @include mobile {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__details {
+    display: flex;
+    gap: $spacing-xl;
+    margin-bottom: $spacing-xl;
+    padding: $spacing-md;
+    background: $bg-light;
+    border-radius: $radius-lg;
+    flex-wrap: wrap;
+
+    @include mobile {
+      gap: $spacing-lg;
+      flex-direction: column;
+    }
+  }
+
+  &__detail {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+
+    &-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: $text-secondary;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    &-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: $text-primary;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-md;
+
+    @include mobile {
+      flex-direction: column;
+    }
+  }
+
+  &__download-btn,
+  &__share-btn {
+    flex: 1;
+    padding: $spacing-md $spacing-lg;
+    border: none;
+    border-radius: $radius-lg;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all $transition-base;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  &__download-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__share-btn {
+    background: white;
+    color: $text-primary;
+    border: 2px solid $border-color;
+
+    &:hover {
+      border-color: #667eea;
+      color: #667eea;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__btn-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+    display: inline-block;
+    filter: brightness(1.1);
+    font-style: normal;
+  }
+}

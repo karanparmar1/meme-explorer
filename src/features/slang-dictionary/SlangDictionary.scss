@@ -1,0 +1,390 @@
+@use "../../shared/styles" as *;
+
+.slang-dictionary {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $spacing-xl;
+
+  @include mobile {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+
+    @include mobile {
+      font-size: 2rem;
+    }
+
+    // Fix emoji display
+    filter: brightness(1);
+    font-style: normal;
+  }
+
+  &__description {
+    font-size: 1.1rem;
+    color: $text-secondary;
+
+    // Fix emoji display in description
+    filter: brightness(1);
+    font-style: normal;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  }
+
+  &__search-bar {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto $spacing-xl;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: $spacing-md;
+    align-items: center;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__input-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  &__input {
+    width: 100%;
+    padding: $spacing-md $spacing-lg;
+    padding-right: 45px; // Space for clear button
+    font-size: 1rem;
+    border: 2px solid $border-color;
+    border-radius: $radius-lg;
+    transition: all $transition-base;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+    &::placeholder {
+      color: $text-light;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow:
+        0 0 0 4px rgba(102, 126, 234, 0.15),
+        0 4px 12px rgba(102, 126, 234, 0.2);
+      transform: translateY(-1px);
+    }
+
+    &:hover:not(:focus) {
+      border-color: rgba(102, 126, 234, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  &__clear {
+    position: absolute;
+    right: $spacing-md;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: $spacing-xs;
+    transition: all $transition-base;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: $text-light;
+
+    &:hover {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    &:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+  }
+
+  &__random {
+    @include button-primary;
+    white-space: nowrap;
+    padding: $spacing-md $spacing-xl;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+
+    &:hover {
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      transform: translateY(-2px);
+    }
+
+    @include mobile {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  &__trending {
+    max-width: 900px;
+    margin: 0 auto $spacing-xl * 2;
+    padding: $spacing-xl * 1.5;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+    border-radius: $radius-xl;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+  }
+
+  &__trending-title {
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__trending-emoji {
+    // Separate emoji styling to avoid gradient text-fill affecting it
+    -webkit-text-fill-color: initial !important;
+    background: transparent !important;
+    background-clip: initial !important;
+    filter: brightness(1.15) drop-shadow(0 0 20px rgba(255, 255, 255, 0.6));
+    font-style: normal;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  &__trending-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-lg;
+
+    @include tablet {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include mobile {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacing-md;
+    }
+  }
+
+  &__results-count {
+    text-align: center;
+    font-size: 1rem;
+    color: $text-secondary;
+    margin-bottom: $spacing-lg;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+
+    strong {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  &__empty {
+    text-align: center;
+    padding: $spacing-xl * 2;
+
+    &-text {
+      font-size: 1.25rem;
+      color: $text-secondary;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+}
+
+.definition-card {
+  @include card;
+  transition: all $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.25);
+    border-color: rgba(102, 126, 234, 0.3);
+  }
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+    gap: $spacing-md;
+  }
+
+  &__word {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin: 0;
+  }
+
+  &__votes {
+    display: flex;
+    gap: $spacing-md;
+    flex-shrink: 0;
+  }
+
+  &__vote {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+
+    &--up {
+      color: $success-color;
+
+      // Fix thumbs up emoji
+      filter: brightness(1);
+      font-style: normal;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+    }
+
+    &--down {
+      color: $error-color;
+    }
+  }
+
+  &__definition {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  &__example {
+    background: $bg-light;
+    border-left: 4px solid #667eea;
+    padding: $spacing-md;
+    border-radius: $radius-sm;
+    margin-bottom: $spacing-md;
+
+    strong {
+      color: $text-primary;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    &-text {
+      margin: $spacing-xs 0 0;
+      color: $text-secondary;
+      font-style: italic;
+      line-height: 1.5;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: $spacing-md;
+    border-top: 1px solid $border-color;
+  }
+
+  &__author {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: $text-light;
+    letter-spacing: 0.01em;
+  }
+}
+
+.trending-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-lg $spacing-md;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+  border: 2px solid rgba(102, 126, 234, 0.3);
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: all $transition-base;
+  font-family: inherit;
+
+  &:hover {
+    transform: translateY(-4px) scale(1.02);
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.25), rgba(118, 75, 162, 0.25));
+    border-color: rgba(102, 126, 234, 0.5);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25);
+  }
+
+  &:active {
+    transform: translateY(-2px);
+  }
+
+  &__emoji {
+    font-size: 2rem;
+    line-height: 1;
+    display: inline-block;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3)) brightness(1.1);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: bounce 2s ease-in-out infinite;
+    transition: all $transition-base;
+
+    @keyframes bounce {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+  }
+
+  &__word {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $text-primary;
+    text-transform: capitalize;
+    transition: all $transition-base;
+  }
+
+  &:hover &__emoji {
+    animation: none;
+    transform: scale(1.2) rotate(10deg);
+    filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.5)) brightness(1.2);
+  }
+
+  &:hover &__word {
+    color: #667eea;
+    transform: scale(1.05);
+  }
+}

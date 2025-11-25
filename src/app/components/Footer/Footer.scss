@@ -1,0 +1,281 @@
+@use "../../../shared/styles" as *;
+
+.footer {
+  background: linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%);
+  color: white;
+  padding: $spacing-xl * 2 0 $spacing-lg;
+  margin-top: 0;
+  border-top: 3px solid rgba(102, 126, 234, 0.3);
+
+  &__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 $spacing-xl;
+
+    @include mobile {
+      padding: 0 $spacing-md;
+    }
+  }
+
+  &__main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: $spacing-xl * 1.5;
+    margin-bottom: $spacing-xl;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    gap: $spacing-xl;
+
+    @include mobile {
+      flex-direction: column;
+      gap: $spacing-xl;
+      text-align: center;
+      padding-bottom: $spacing-lg;
+      margin-bottom: $spacing-lg;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+
+    &-header {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      @include mobile {
+        justify-content: center;
+      }
+    }
+
+    &-emoji {
+      font-size: 2rem;
+      line-height: 1;
+      display: inline-block;
+      animation: rotate 20s linear infinite;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4)) brightness(1.1);
+      font-style: normal;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+      transition: all $transition-base;
+    }
+
+    &-logo:hover &-emoji {
+      animation:
+        rotate 4s linear infinite,
+        bounce 0.5s ease;
+      transform: scale(1.15);
+      filter: drop-shadow(0 4px 10px rgba(102, 126, 234, 0.5)) brightness(1.2);
+    }
+
+    &-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  &__tagline {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    margin: 0;
+    font-style: italic;
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    flex-wrap: wrap;
+
+    @include mobile {
+      justify-content: center;
+      gap: $spacing-md;
+    }
+
+    &-label {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      opacity: 0.8;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-right: $spacing-sm;
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all $transition-base;
+    padding: $spacing-xs $spacing-md;
+    background: rgba(102, 126, 234, 0.2);
+    border-radius: $radius-lg;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      background: rgba(102, 126, 234, 0.35);
+      border-color: rgba(102, 126, 234, 0.5);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &-emoji {
+      font-size: 1.125rem;
+      line-height: 1;
+      display: inline-block;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)) brightness(1.1);
+      font-style: normal;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+      transition: all $transition-base;
+    }
+
+    &:hover &-emoji {
+      transform: scale(1.2) rotate(15deg);
+      filter: drop-shadow(0 3px 6px rgba(102, 126, 234, 0.5)) brightness(1.2);
+      animation: wiggle 0.5s ease;
+    }
+  }
+
+  &__separator {
+    opacity: 0.4;
+    font-size: 0.9375rem;
+    line-height: 1;
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: $spacing-lg;
+    gap: $spacing-xl;
+
+    @include mobile {
+      flex-direction: column;
+      gap: $spacing-md;
+      text-align: center;
+    }
+  }
+
+  &__copyright {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    opacity: 0.75;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+
+  &__credits {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+
+    @include mobile {
+      flex-direction: column;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__author {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all $transition-base;
+
+    &:hover {
+      color: #764ba2;
+      text-shadow: 0 0 8px rgba(102, 126, 234, 0.5);
+    }
+  }
+
+  &__social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    color: white;
+    text-decoration: none;
+    padding: $spacing-xs $spacing-sm;
+    background: rgba(102, 126, 234, 0.2);
+    border-radius: $radius-md;
+    font-weight: 600;
+    transition: all $transition-base;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+
+    &:hover {
+      background: rgba(102, 126, 234, 0.4);
+      border-color: rgba(102, 126, 234, 0.6);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &__social-emoji {
+    font-size: 1.125rem;
+    line-height: 1;
+    display: inline-block;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)) brightness(1.1);
+    font-style: normal;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    transition: all $transition-base;
+  }
+
+  &__social-link:hover &__social-emoji {
+    transform: scale(1.2) rotate(-10deg);
+    filter: drop-shadow(0 3px 6px rgba(102, 126, 234, 0.5)) brightness(1.2);
+    animation: bounce 0.5s ease;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}

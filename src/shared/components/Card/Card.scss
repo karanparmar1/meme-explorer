@@ -1,0 +1,65 @@
+@use "../../styles" as *;
+
+.card {
+  @include card;
+  padding: 0;
+  overflow: hidden;
+  transition: all $transition-base;
+
+  &--interactive {
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(102, 126, 234, 0.3);
+    }
+
+    &:active {
+      transform: translateY(-4px) scale(1.01);
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform $transition-slow;
+    display: block;
+  }
+
+  &--interactive:hover &__image {
+    transform: scale(1.05);
+  }
+
+  &__content {
+    padding: $spacing-md;
+  }
+
+  &__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 $spacing-xs 0;
+    @include truncate-text;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-top: $spacing-sm;
+  }
+
+  &__meta-item {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: $text-light;
+    font-variant-numeric: tabular-nums;
+
+    &--subtle {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      font-weight: 400;
+    }
+  }
+}

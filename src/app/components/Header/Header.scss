@@ -1,0 +1,289 @@
+@use "../../../shared/styles" as *;
+
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+
+  &__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: $spacing-lg $spacing-xl;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $spacing-xl;
+
+    @include mobile {
+      flex-direction: column;
+      padding: $spacing-md;
+      gap: $spacing-md;
+    }
+  }
+
+  &__brand {
+    flex-shrink: 0;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25);
+    }
+
+    &:active {
+      transform: translateY(0) scale(1);
+    }
+
+    &-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      display: inline-block;
+      animation: rotate 20s linear infinite;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4)) brightness(1.1);
+      font-style: normal;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+      transition: all $transition-base;
+
+      @include mobile {
+        font-size: 2.5rem;
+      }
+    }
+
+    &:hover &-emoji {
+      animation:
+        rotate 4s linear infinite,
+        bounce 0.5s ease;
+      transform: scale(1.15);
+      filter: drop-shadow(0 6px 12px rgba(102, 126, 234, 0.5)) brightness(1.2);
+    }
+
+    &-text {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  &__title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    @include mobile {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    opacity: 0.95;
+    margin: $spacing-xs 0 0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  &__nav {
+    display: flex;
+    gap: $spacing-md;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    @include mobile {
+      width: 100%;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__tab {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-md $spacing-lg;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: $radius-xl;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.6s;
+    }
+
+    &:hover::before {
+      left: 100%;
+    }
+
+    @include mobile {
+      flex: 1;
+      padding: $spacing-sm $spacing-md;
+      font-size: 0.85rem;
+      min-width: 90px;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    &:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+
+    &--active {
+      background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
+      color: #5a67d8;
+      border-color: rgba(102, 126, 234, 0.4);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      text-shadow: none;
+      font-weight: 700;
+      transform: translateY(-2px);
+
+      &::before {
+        display: none;
+      }
+
+      .header__tab-description {
+        color: #764ba2;
+      }
+
+      &:hover {
+        background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+        color: #4c51bf;
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+      }
+
+      &:active {
+        transform: translateY(-2px) scale(0.98);
+      }
+    }
+
+    &-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+      display: inline-block;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3)) brightness(1.1);
+      font-style: normal;
+      transition: all $transition-base;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+
+      @include mobile {
+        font-size: 1.25rem;
+      }
+    }
+
+    &:hover &-emoji {
+      transform: scale(1.2) rotate(10deg);
+      filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.5)) brightness(1.2);
+      animation: wiggle 0.5s ease;
+    }
+
+    &--active &-emoji {
+      filter: drop-shadow(0 3px 8px rgba(102, 126, 234, 0.6)) brightness(1.15);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    &-label {
+      font-weight: inherit;
+      line-height: 1;
+
+      @include mobile {
+        font-size: 0.85rem;
+      }
+    }
+
+    &-description {
+      font-size: 0.75rem;
+      opacity: 0.85;
+      font-weight: 400;
+
+      @include mobile {
+        display: none;
+      }
+    }
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
